@@ -4,7 +4,7 @@ There are two flavors of patches, one set that works with the implementation of 
 
 ## Kernel Patches for BPF Based DTrace 
 
-The set of patches for the BPF based version of DTrace are:
+The set of kernel patches for the BPF based version of DTrace are:
 
 * Add `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
