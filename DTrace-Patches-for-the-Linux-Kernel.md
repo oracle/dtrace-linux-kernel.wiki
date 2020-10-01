@@ -9,8 +9,6 @@ The set of patches for the BPF based version of DTrace are much more limited in 
 
 * `waitfd()`: new syscall implementing `waitpid()` over fds. `fd = waitfd(P_PID, some_pid, WEXITED | WSTOPPED, 0);` This returns a file descriptor which becomes ready whenever `waitpid()` would return, and when `read()` returns the return value `waitpid()` would have returned.  
 
-* Usage of the Toolchain-based CTF support:  
-- ctf: kernel build with `-gt` for CTF generation using GCC: Add two new CONFIGs for a CTF enabled toolchain and a kernel build with
-`-gt`/`-lctf` respectively:
+* Usage of the Toolchain-based CTF support: kernel is build with `-gt` for CTF generation using GCC: Add two new CONFIGs for a CTF enabled toolchain and a kernel build with `-gt`/`-lctf` respectively:
   + new config `HAVE_CTF_TOOLCHAIN` which is set if the toolchain supports CTF generation.
   + new config `CTF_USING_BINUTILS` to control whether CTF generation is to be done using the GNU Toolchain.  This config is unset by default.This adds the option to use a new CTF deduplicator based on the libctf linking machinery. 
