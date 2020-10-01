@@ -1,6 +1,6 @@
 
 This repository hosts the upstream Linux kernel, plus the necessary patches to run DTrace.
-There are two flavors of patches, one set that works with the implementation of DTrace based on BPF, and the other set that works with the implementation of DTrace which doesn't use BPF and relies on a kernel module (dtrace.ko). 
+There are two flavors of patches, one set that works with the implementation of DTrace based on BPF, and the other set that works with the implementation of DTrace which doesn't use BPF and relies on a few kernel modules specific to DTrace. 
 
 ## Kernel Patches for BPF Based DTrace 
 
@@ -22,6 +22,8 @@ This returns a file descriptor which becomes ready whenever `waitpid()` would re
 These two configs do not need to be set explicitly, but rather, they are automatically set when a CTF capable toolchain is being detected.
 
 ### Kernel Patches for Non-BPF Based DTrace 
+
+This includes some of the patches listed above plus others to provide the functionality of the various providers. Such functionality is implemented in the kernel, in the following DTrace specific modules:  dtrace.ko,  dt_test.ko,  fasttrap.ko,  fbt.ko,  profile.ko,  sdt.ko,  systrace.ko. The complete list is as follows:
 
 * `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
