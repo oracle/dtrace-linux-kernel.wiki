@@ -17,7 +17,8 @@ This returns a file descriptor which becomes ready whenever `waitpid()` would re
   Add two new CONFIGs for a CTF enabled toolchain and a kernel build with `-gt`/`-lctf` respectively:
   + new config `HAVE_CTF_TOOLCHAIN` which is set if the toolchain supports CTF generation.
   + new config `CTF_USING_BINUTILS` to control whether CTF generation is to be done using the GNU Toolchain.  This config is unset by default. This adds the option to use a new CTF deduplicator based on the libctf linking machinery. 
-These configs do not need to be set explicitly, but rather, they are automatically set when a CTF capable toolchain is being detected.
+
+These two configs do not need to be set explicitly, but rather, they are automatically set when a CTF capable toolchain is being detected.
 
 ### Kernel Patches for Non-BPF Based DTrace 
 To be written
