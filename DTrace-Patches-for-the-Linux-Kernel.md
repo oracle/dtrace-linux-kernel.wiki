@@ -5,6 +5,7 @@ There are two flavors of patches, one set that works with the implementation of 
 ## Kernel Patches for BPF Based DTrace 
 
 The set of patches for the BPF based version of DTrace are:
+
 * Add `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
 * `dwarf2ctf`, a tool which runs whenever `'make ctf'` is run, extracting information on the kernel's types and global variables from the DWARF-format debug information in the kernel build tree, deduplicating it, and emitting it in Sun's Compact Type Format into an mmappable type archive named `vmlinux.ctfa`, which is installed at `'make install'` time into `/lib/modules/$(uname -r)/kernel/`.
@@ -21,7 +22,8 @@ This returns a file descriptor which becomes ready whenever `waitpid()` would re
 These two configs do not need to be set explicitly, but rather, they are automatically set when a CTF capable toolchain is being detected.
 
 ### Kernel Patches for Non-BPF Based DTrace 
-* Add `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
+
+* `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
 * `dwarf2ctf`, a tool which runs whenever `'make ctf'` is run, extracting information on the kernel's types and global variables from the DWARF-format debug information in the kernel build tree, deduplicating it, and emitting it in Sun's Compact Type Format into an mmappable type archive named `vmlinux.ctfa`, which is installed at `'make install'` time into `/lib/modules/$(uname -r)/kernel/`.
 
@@ -29,22 +31,30 @@ These two configs do not need to be set explicitly, but rather, they are automat
 `fd = waitfd(P_PID, some_pid, WEXITED | WSTOPPED, 0);` 
 This returns a file descriptor which becomes ready whenever `waitpid()` would return, and when `read()` returns the return value `waitpid()` would have returned.  
 
-* dtrace: core and x86: This implements DTrace's core kernel (linked-in) components, including platform-dependent portions for x86.  
+* dtrace: **core and x86**: This implements DTrace's core kernel (linked-in) components, including platform-dependent portions for x86.  
 
-* dtrace: modular components and x86 support: the core DTrace module (including the entire DIF interpreter and support for all built-in D variables and functions) and one test provider, dt_test.ko.  This adds also an x86 implementation of the architecture-dependent parts.
+* dtrace: **modular components and x86 support**: the core DTrace module (including the entire DIF interpreter and support for all built-in D variables and functions) and one test provider, dt_test.ko.  This adds also an x86 implementation of the architecture-dependent parts.
 
-* dtrace: systrace provider core components: the core (linked-in) components of the DTrace systrace provider, which intercepts system call invocations.  The arch-dependent pieces needed for x86 are also provided.
+* dtrace: **systrace provider core components**: the core (linked-in) components of the DTrace systrace provider, which intercepts system call invocations.  The arch-dependent pieces needed for x86 are also provided.
 
-* dtrace: systrace provider: the DTrace systrace provider, which intercepts system call invocations.
+* dtrace: **systrace provider**: the DTrace systrace provider, which intercepts system call invocations.
 
-*  dtrace: sdt provider core components: the core (linked-in) machinery needed for SDT tracepoints.
+*  dtrace: **sdt provider core components**: the core (linked-in) machinery needed for SDT tracepoints.
 
-*  dtrace: sdt provider for x86: the SDT provider itself.  It is relatively straightforward except for the code needed to parse the argument strings ultimately derived from SDT DTRACE_PROBE invocations and perf-event prototype definitions.
+*  dtrace: **sdt provider for x86**: the SDT provider itself.  It is relatively straightforward except for the code needed to parse the argument strings ultimately derived from SDT DTRACE_PROBE invocations and perf-event prototype definitions.
 
-*  dtrace: profile provider and test probe core components: Only Kconfig changes are needed here: everything else is purely modular.
+*  dtrace: **profile provider and test probe core component**s: Only Kconfig changes are needed here: everything else is purely modular.
 
-* dtrace: profile and tick providers built on cyclics: Probes are constructed dynamically as called upon by the user: some default commonly-used probes for common timing frequencies are provided whether or not called upon.
+* dtrace: **profile and tick providers built on cyclics**: Probes are constructed dynamically as called upon by the user: some default commonly-used probes for common timing frequencies are provided whether or not called upon.
 
-*  dtrace: USDT and pid provider core and x86 components: the core (linked-in) machinery needed for userspace statically-defined tracepoints (for historical reasons, known as 'fasttrap' by DTrace) and for the pid provider, which allows USDT probes to be dropped at addresses that do not correspond to symbols, at locations named as a symbol plus an offset.  Both are implemented in terms of kprobes.
+*  dtrace: **USDT and pid provider core and x86 components**: the core (linked-in) machinery needed for userspace statically-defined tracepoints (for historical reasons, known as 'fasttrap' by DTrace) and for the pid provider, which allows USDT probes to be dropped at addresses that do not correspond to symbols, at locations named as a symbol plus an offset.  Both are implemented in terms of kprobes.
 
-*  dtrace: USDT and pid providers: For historical reasons, these are provided in a module named fasttrap.ko. Much of this is arch-dependent code for jump-table detection and implementation of globbed pid probes ("probe everything you can in this function"), as well as arch-dependent code to look up arguments and code to ensure that dropping a kprobe in a single process does not affect other processes running from the same binary.
+*  dtrace: **USDT and pid providers**: For historical reasons, these are provided in a module named fasttrap.ko. Much of this is arch-dependent code for jump-table detection and implementation of globbed pid probes ("probe everything you can in this function"), as well as arch-dependent code to look up arguments and code to ensure that dropping a kprobe in a single process does not affect other processes running from the same binary.
+
+*  dtrace: **function boundary tracing (FBT) core and x86 components**: the core components needed for FBT tracing. Unlike ftrace we allow the tracing of very large numbers of functions at once: the intent is that the system should still be stable when every eligible function in the kernel is traced simultaneously.  Functions that are not safe for this (because e.g. they are used in trap handling, or by functions called by the DTrace module itself during probe processing) are (semi-manually) blacklisted from being probed.
+
+*  dtrace: **fbt provider, modular components**: This uses the fbt machinery added in the previous commit.
+
+*  dtrace, **arm: arm64 port**: an arm64 implementation of DTrace.
+
+*  dtrace: **add SDT probes**: add a variety of SDT probes.
