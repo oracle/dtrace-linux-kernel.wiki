@@ -21,7 +21,7 @@ This returns a file descriptor which becomes ready whenever `waitpid()` would re
 
 These two configs do not need to be set explicitly, but rather, they are automatically set when a CTF capable toolchain is being detected.
 
-### Kernel Patches for Non-BPF Based DTrace 
+## Kernel Patches for Non-BPF Based DTrace 
 
 These kernel patches are necessary for DTrace 1.2.1-1 and earlier releases. 
 
