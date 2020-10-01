@@ -4,7 +4,7 @@ There are two flavors of patches, one set that works with the implementation of 
 
 ## Kernel Patches for BPF Based DTrace 
 
-The set of kernel patches for the BPF based version of DTrace are:
+This set of kernel patches is for the BPF based version of DTrace and applies to DTrace 2.0.0 and higher releases:
 
 * Add `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
@@ -23,7 +23,9 @@ These two configs do not need to be set explicitly, but rather, they are automat
 
 ### Kernel Patches for Non-BPF Based DTrace 
 
-This includes some of the patches listed above plus others to provide the functionality of the various providers. Such functionality is implemented in the kernel, in the following DTrace specific modules:  dtrace.ko,  dt_test.ko,  fasttrap.ko,  fbt.ko,  profile.ko,  sdt.ko,  systrace.ko. The complete list is as follows:
+These kernel patches are necessary for DTrace 1.2.1-1 and earlier releases. 
+
+The set of kernel patches includes some of the patches listed above plus others to provide the functionality of the various providers. In this version of DTrace, such functionality is implemented in the kernel, in the following DTrace specific modules:  dtrace.ko,  dt_test.ko,  fasttrap.ko,  fbt.ko,  profile.ko,  sdt.ko,  systrace.ko. The complete list is as follows:
 
 * `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
