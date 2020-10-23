@@ -8,7 +8,7 @@ This set of kernel patches is for the BPF based version of DTrace and applies to
 
 * Add `/proc/kallmodsyms` which provides a mapping between kernel symbol and module name that only changes when the kernel source code is changed. This mapping does not change simply because a module becomes built into the kernel. It also provides size information to determine whether an address is within a symbol or outside it, especially given that there could be huge gaps between symbols.
 
-* `dwarf2ctf`, a tool which runs whenever `'make ctf'` is run, extracting information on the kernel's types and global variables from the DWARF-format debug information in the kernel build tree, deduplicating it, and emitting it in Sun's Compact Type Format into an mmappable type archive named `vmlinux.ctfa`, which is installed at `'make install'` time into `/lib/modules/$(uname -r)/kernel/`.
+* `dwarf2ctf`, a tool which runs whenever `'make ctf'` is run, extracting information on the kernel's types and global variables from the DWARF-format debug information in the kernel build tree, deduplicating it, and emitting it in Sun's Compact Type Format into an mmappable type archive named `vmlinux.ctfa`, which is installed at `'make install'` time into `/lib/modules/$(uname -r)/kernel/`. **NOTE:** this tool is not necessary if you have a CTF capable toolchain.
 
 * `waitfd()`: new syscall implementing `waitpid()` over fds. 
 `fd = waitfd(P_PID, some_pid, WEXITED | WSTOPPED, 0);` 
